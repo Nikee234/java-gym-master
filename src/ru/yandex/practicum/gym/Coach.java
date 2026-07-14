@@ -1,33 +1,16 @@
 package ru.yandex.practicum.gym;
-
 import java.util.Objects;
 
 public class Coach {
 
-    //фамилия
-    private String surname;
-    //имя
-    private String name;
-    //отчество
-    private String middleName;
+    private final String surname;
+    private final String name;
+    private final String middleName;
 
     public Coach(String surname, String name, String middleName) {
         this.surname = surname;
         this.name = name;
         this.middleName = middleName;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Coach coach = (Coach) o;
-        return Objects.equals(surname, coach.surname) && Objects.equals(name, coach.name) && Objects.equals(middleName, coach.middleName);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(surname, name, middleName);
     }
 
     public String getSurname() {
@@ -40,5 +23,32 @@ public class Coach {
 
     public String getMiddleName() {
         return middleName;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+
+        if (!(object instanceof Coach)) {
+            return false;
+        }
+
+        Coach other = (Coach) object;
+
+        return Objects.equals(surname, other.surname)
+                && Objects.equals(name, other.name)
+                && Objects.equals(middleName, other.middleName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(surname, name, middleName);
+    }
+
+    @Override
+    public String toString() {
+        return surname + " " + name + " " + middleName;
     }
 }
