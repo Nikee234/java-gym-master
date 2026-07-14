@@ -5,7 +5,7 @@ public class Timetable {
 
     private final Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable;
 
-    public Timetable () {
+    public Timetable() {
         timetable = new HashMap<>();
     }
 
