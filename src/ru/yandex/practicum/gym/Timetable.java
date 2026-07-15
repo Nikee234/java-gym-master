@@ -1,4 +1,5 @@
 package ru.yandex.practicum.gym;
+
 import java.util.*;
 
 public class Timetable {
@@ -10,11 +11,10 @@ public class Timetable {
     }
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
-    DayOfWeek day = trainingSession.getDayOfWeek();
-    TimeOfDay time = trainingSession.getTimeOfDay();
+        DayOfWeek day = trainingSession.getDayOfWeek();
+        TimeOfDay time = trainingSession.getTimeOfDay();
 
-        TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime = timetable.computeIfAbsent(day,
-                k -> new TreeMap<>());
+        TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime = timetable.computeIfAbsent(day, k -> new TreeMap<>());
 
         List<TrainingSession> sessions = sessionsByTime.computeIfAbsent(time, k -> new ArrayList<>());
 
@@ -35,19 +35,17 @@ public class Timetable {
         }
 
         return result;
-        }
+    }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
 
-        TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime =
-                timetable.get(dayOfWeek);
+        TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime = timetable.get(dayOfWeek);
 
         if (sessionsByTime == null) {
             return new ArrayList<>();
         }
 
-        List<TrainingSession> sessions =
-                sessionsByTime.get(timeOfDay);
+        List<TrainingSession> sessions = sessionsByTime.get(timeOfDay);
 
         if (sessions == null) {
             return new ArrayList<>();
@@ -59,19 +57,14 @@ public class Timetable {
     public List<CounterOfTrainings> getCountByCoaches() {
         Map<Coach, Integer> counters = new HashMap<>();
 
-        for (TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime
-                : timetable.values()) {
+        for (TreeMap<TimeOfDay, List<TrainingSession>> sessionsByTime : timetable.values()) {
 
-            for (List<TrainingSession> sessions
-                    : sessionsByTime.values()) {
+            for (List<TrainingSession> sessions : sessionsByTime.values()) {
 
                 for (TrainingSession session : sessions) {
                     Coach coach = session.getCoach();
 
-                    counters.put(
-                            coach,
-                            counters.getOrDefault(coach, 0) + 1
-                    );
+                    counters.put(coach, counters.getOrDefault(coach, 0) + 1);
                 }
             }
         }
@@ -79,19 +72,12 @@ public class Timetable {
         List<CounterOfTrainings> result = new ArrayList<>();
 
         for (Map.Entry<Coach, Integer> entry : counters.entrySet()) {
-            CounterOfTrainings counter = new CounterOfTrainings(
-                    entry.getKey(),
-                    entry.getValue()
-            );
+            CounterOfTrainings counter = new CounterOfTrainings(entry.getKey(), entry.getValue());
 
             result.add(counter);
         }
 
-        result.sort(
-                Comparator
-                        .comparingInt(CounterOfTrainings::getCount)
-                        .reversed()
-        );
+        result.sort(Comparator.comparingInt(CounterOfTrainings::getCount).reversed());
 
         return result;
     }

@@ -193,7 +193,10 @@ public class TimetableTest {
 
         Timetable timetable = new Timetable();
 
-        List<CounterOfTrainings> result = timetable.getCountByCoaches();assertNotNull(result);
+        List<CounterOfTrainings> result = timetable.getCountByCoaches();
+
+        assertNotNull(result);
+
         assertTrue(result.isEmpty());
     }
 
@@ -225,7 +228,8 @@ public class TimetableTest {
     }
 
     @Test
-    void testGetCountByCoachesSortedDescending() {Timetable timetable = new Timetable();
+    void testGetCountByCoachesSortedDescending() {
+        Timetable timetable = new Timetable();
 
         Group group = new Group("Акробатика", Age.CHILD, 60);
 
@@ -257,18 +261,13 @@ public class TimetableTest {
 
         assertEquals(3, result.size());
 
-        assertEquals(firstCoach, result.get(0).getCoach()
-        );
-        assertEquals(3, result.get(0).getCount()
-        );
+        assertEquals(firstCoach, result.get(0).getCoach());
+        assertEquals(3, result.get(0).getCount());
 
-        assertEquals(secondCoach, result.get(1).getCoach()
-        );
-        assertEquals(2, result.get(1).getCount()
-        );
+        assertEquals(secondCoach, result.get(1).getCoach());
+        assertEquals(2, result.get(1).getCount());
 
-        assertEquals(thirdCoach, result.get(2).getCoach()
-        );
+        assertEquals(thirdCoach, result.get(2).getCoach());
         assertEquals(1, result.get(2).getCount());
     }
 }

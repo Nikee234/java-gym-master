@@ -1,6 +1,6 @@
 package ru.yandex.practicum.gym;
 
-public class TimeOfDay implements Comparable <TimeOfDay> {
+public class TimeOfDay implements Comparable<TimeOfDay> {
 
     private int hours;
     private int minutes;
@@ -19,7 +19,7 @@ public class TimeOfDay implements Comparable <TimeOfDay> {
     }
 
     @Override
-    public int compareTo(TimeOfDay other){
+    public int compareTo(TimeOfDay other) {
         int result = Integer.compare(this.hours, other.hours);
 
         if (result == 0) {
