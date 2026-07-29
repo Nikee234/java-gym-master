@@ -1,4 +1,5 @@
 package ru.yandex.practicum.gym;
+import java.util.Objects;
 
 public class TimeOfDay implements Comparable<TimeOfDay> {
 
@@ -27,5 +28,26 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
         }
 
         return result;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+
+        if (!(object instanceof TimeOfDay)) {
+            return false;
+        }
+
+        TimeOfDay other = (TimeOfDay) object;
+
+        return hours == other.hours
+                && minutes == other.minutes;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(hours, minutes);
     }
 }
